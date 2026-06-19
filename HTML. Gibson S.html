@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- Added Viewport for proper scaling on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 15px;
+            color: #333;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin: 4px;
+        }
+
+        /* Mobile-First Header Layout */
+        .header-container {
+            display: flex;
+            flex-direction: column; /* Stacks layout vertically on phones */
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+        }
+
+        .company-details {
+            text-align: center;
+        }
+
+        /* General Layout Adjustments */
+        table {
+            width: 100%; /* Makes tables fill the mobile width safely */
+            border-collapse: collapse;
+            margin: 10px auto;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 6px;
+            text-align: center;
+        }
+
+        select, input {
+            width: 90%;
+            padding: 8px; /* Larger hit target for finger-taps on phones */
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+        }
+
+        /* Fix input borders inside info tables */
+        .info input {
+            border-bottom: 1px dashed #ccc;
+            width: 95%;
+        }
+
+        .info td {
+            border: 1px solid #333;
+            padding: 8px;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        /* Interactive Buttons Control Elements */
+        .controls {
+            text-align: center;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Prevents buttons from falling off the edge of small screens */
+            gap: 8px;
+        }
+
+        button {
+            padding: 12px 18px; /* Easier to tap with fingers */
+            margin: 0;
+            cursor: pointer;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        /* 🖨️ Print Layout Adjustments */
+        @media print {
+            button, .controls {
+                display: none !important;
+            }
+            /* FIX: Forces the logo and company information text to perfectly align at the top during printing */
+            .header-container {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+                gap: 25px !important;
+            }
+
+            .logo {
+                width: 150px !important;
+                margin-top: 0 !important;
+            }
+
+            .company-details {
+                text-align: left !important;
+            }
+        }
+
+        /* 🖥️ Responsive Desktop Adjustments (Screens larger than 600px) */
+        @media screen and (min-width: 600px) {
+            body {
+                margin: 30px;
+            }
+
+            .header-container {
+                flex-direction: row; /* Aligns logo to side on computer screens */
+                justify-content: center;
+                text-align: left;
+                gap: 25px;
+            }
+
+            .logo {
+                width: 180px;
+            }
+
+            .company-details {
+                text-align: left;
+            }
+
+            table {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER WITH INTEGRATED CUSTOM LOGO -->
+    <div class="header-container">
+        <div class="logo-container">
+            <svg class="logo" viewBox="0 0 200 100" xmlns="http://w3.org">
+                <!-- Outer Purple Dome Frame -->
+                <path d="M 10,90 A 90,85 0 0,1 190,90 Z" fill="none" stroke="#6f42c1" stroke-width="4" />
+
+                <!-- Green Mountains Background -->
+                <polygon points="25,90 55,55 70,70 100,35 135,70 155,45 180,90" fill="#28a745" />
+
+                <!-- Glowing Yellow Sun -->
+                <circle cx="125" cy="40" r="10" fill="#ffc107" />
+                <path d="M125,25 L125,30 M125,50 L125,55 M110,40 L115,40 M135,40 L140,40 M114,29 L118,33 M132,47 L136,51 M114,51 L118,47 M132,29 L136,33" stroke="#ffc107" stroke-width="2" />
+
+                <!-- Bird of Paradise Emblem -->
+                <path d="M 85,65 Q 100,35 115,65 Q 100,85 85,65 Z" fill="#fd7e14" opacity="0.9" />
+                <circle cx="100" cy="58" r="5" fill="#007bff" />
+                <path d="M 75,55 Q 100,45 125,55" fill="none" stroke="#fd7e14" stroke-width="2" />
+
+                <!-- Kundu Drum Traditional Element -->
+                <rect x="80" y="70" width="40" height="10" fill="#343a40" rx="2" />
+                <line x1="75" y1="75" x2="125" y2="75" stroke="#343a40" stroke-width="2" />
+
+                <!-- Red and Blue Base Lines -->
+                <line x1="20" y1="94" x2="180" y2="94" stroke="#dc3545" stroke-width="2" />
+                <line x1="20" y1="97" x2="180" y2="97" stroke="#007bff" stroke-width="2" />
+            </svg>
+        </div>
+
+        <div class="company-details">
+            <h2>HELA STATIONERY SUPPLIES</h2>
+            <div style="font-size:0.95em; color:#333; margin-top:4px;">
+                123 Business Road<br>
+                P.O.Box 122, Tari Hela Province (PNG)<br>
+                Email: bh122@gmail.com | Phone: +675 79156559
+            </div>
+        </div>
+    </div>
+
+    <hr style="width:95%; border:0; border-top:1px solid #ccc; margin-bottom:15px;">
+
+    <div style="width:95%; margin:0 auto;">
+        <h4>Account details</h4>
+        Account Name: Hela Stationery Supplies<br>
+        Account Number: 700890045<br>
+        Branch: BSP Tari
+    </div>
+
+    <h3>QUOTATION</h3>
+
+    <h4>Customer Information</h4>
+    <table class="info">
+        <tr>
+            <td style="width:15%"><b>Quote No</b></td>
+            <td style="width:35%"><input value="QT-2026-0043"></td>
+            <td style="width:15%"><b>Date</b></td>
+            <td style="width:35%"><input value="17 June 2026"></td>
+        </tr>
+        <tr>
+            <td><b>Name</b></td>
+            <td><input type="text" placeholder="Enter Customer Name"></td>
+            <td><b>Position</b></td>
+            <td><input type="text" placeholder="Enter Position"></td>
+        </tr>
+        <tr>
+            <td><b>Phone #</b></td>
+            <td><input type="text" placeholder="Enter Phone Number"></td>
+            <td><b>Email</b></td>
+            <td><input type="email" placeholder="Enter Email Address"></td>
+        </tr>
+    </table>
+    <br>
+
+    <!-- CONTROL INTERFACE -->
+    <div class="controls">
+        <button onclick="addRow()">➕ Add Row</button>
+        <button onclick="removeRow()">➖ Remove Row</button>
+        <button onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+
+    <table id="tbl">
+        <thead>
+            <tr>
+                <th style="width: 5%">#</th>
+                <th style="width: 50%">Item Description</th>
+                <th style="width: 10%">Qty</th>
+                <th style="width: 15%">Unit Price (K)</th>
+                <th style="width: 20%">Total (K)</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="4" class="right"><b>Subtotal</b></td>
+                <td id="sub">0.00</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="right"><b>GST (10%)</b></td>
+                <td id="gst">0.00</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="right"><b>Grand Total</b></td>
+                <td id="grand">0.00</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script>const products = {
+"A4 Copy Paper Boxes (80gsm, White)":120,
+"Ballpoint Pens (Pack of 50)":25,
+"Lever Arch Files":15,
+"Markers Pack":45,
+"Book carton":450,
+"Ruler box":72,
+"Glue box":10,
+"Stapler pin box":10,
+"Stapler set":50,
+"Stapler":30,
+"Highliter packet":8,
+"Pen box":30,
+"Pen packet":12,
+"Ink biro":5,
+"HP Ink colour":160,
+"HP Ink white and black":150,
+"Bund clip box":10,
+"Keyboard with mous":250,
+"Mouse":90,
+"Correction fluid":20,
+"Brother":750,
+"Metre ruler":30,
+"Account book":90,
+"Receipt book":50,
+"Philip chart":250,
+"Invoice book":50,
+"Sticky Notes":35,
+"Highlighters":20
+};
+
+const tbody = document.querySelector("#tbl tbody");
+
+function productOptions(){
+return '<option value=""></option>' +
+Object.keys(products)
+.map(p => `<option>${p}</option>`)
+.join('');
+}
+
+function createRow(){
+const tr = document.createElement("tr");
+
+tr.innerHTML = `
+<td class="num"></td>
+<td>
+<select onchange="setPrice(this)" style="width:100%">
+${productOptions()}
+</select>
+</td>
+<td><input type="number" min="0" value="0" oninput="calc()" style="text-align:center; width:100%"></td>
+<td><input readonly style="text-align:center; width:100%"></td>
+<td><input readonly style="text-align:center; width:100%"></td>
+`;
+
+tbody.appendChild(tr);
+updateNumbers();
+}
+
+function addRow(){
+createRow();
+calc();
+}
+
+function removeRow(){
+if(tbody.rows.length > 0){
+tbody.deleteRow(tbody.rows.length - 1);
+updateNumbers();
+calc();
+}
+}
+
+function setPrice(sel){
+const row = sel.closest("tr");
+row.cells[3].children[0].value = products[sel.value] || 0;
+calc();
+}
+
+function updateNumbers(){
+document.querySelectorAll("#tbl tbody tr").forEach((row, i)=>{
+row.querySelector(".num").textContent = i + 1;
+});
+}
+
+function calc(){
+let subtotal = 0;
+
+document.querySelectorAll("#tbl tbody tr").forEach(row=>{
+const qty = Number(row.cells[2].children[0].value) || 0;
+const price = Number(row.cells[3].children[0].value) || 0;
+const total = qty * price;
+
+row.cells[4].children[0].value = total.toFixed(2);
+subtotal += total;
+});
+
+const gst = subtotal * 0.10;
+
+document.getElementById("sub").textContent = subtotal.toFixed(2);
+document.getElementById("gst").textContent = gst.toFixed(2);
+document.getElementById("grand").textContent = (subtotal + gst).toFixed(2);
+}
+
+for(let i=0;i<3;i++){
+createRow();
+}</script>
+
+    <br>
+    <div style="width:95%; margin:0 auto;">
+        <h5>Terms and Conditions:</h5>
+        <div>
+            1. This quotation is valid for thirty (30) days from the date of issue. Expired quotes will not be accepted.<br>
+            2. All delivery or completion dates provided are estimates only.<br>
+            3. Goods will only be released upon confirmation of full payment.
+        </div>
+        <br><br>
+        <h6>Client Signature: _______________________    Date: ____/____/______</h6>
+    </div>
+
+</body>
+</html>
